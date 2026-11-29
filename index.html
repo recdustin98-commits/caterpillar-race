@@ -42,6 +42,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb84d;outline-offse
 label{display:block;text-align:left;font-weight:700;font-size:14px;margin:10px 0 4px}
 input[type=text]{width:100%;min-height:46px;border:2px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:12px;padding:0 12px;font:600 17px "Baloo 2",system-ui,sans-serif;background:var(--seg);color:var(--ink)}
 .code{font:800 40px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:.12em;margin:4px 0}
+.qrbox{margin:8px auto 2px;max-width:220px}.qrbox svg{display:block;width:180px;height:180px;margin:0 auto;background:#fff;border-radius:10px}
 .link{font-size:13px;color:var(--muted);overflow-wrap:anywhere;margin:2px 0 0}
 .players{list-style:none;padding:0;margin:10px 0 0;text-align:left}
 .players li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--seg);margin-top:6px;font-weight:700}
@@ -166,6 +167,7 @@ tbody tr+tr td{border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent
 </main>
 <footer class="foot"><p id="foot"></p></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="qr.js"></script>
 <script src="game.js"></script>
 <script src="adv.js"></script>
 <script src="penguin.js"></script>

@@ -19,7 +19,7 @@ const L={
   play:'Play',best:'Your best on {d}: {t}',nobest:'No best time yet on {d}.',duoHint:'Player 1 draws on the top half, player 2 on the bottom half.',
   nick:'Your nickname',create:'Create a race',joinT:'Join the race',join:'Join',joining:'Joining…',
   onlineHint:'You get a link. Send it to up to 7 friends. Everyone races on their own phone.',
-  room:'Race room',shareHint:'Send this link to your friends (up to 8 players):',copy:'Copy link',share:'Share',copied:'Copied!',
+  room:'Race room',scanJoin:'Friends can scan this with their phone camera to join',shareHint:'Send this link to your friends (up to 8 players):',copy:'Copy link',share:'Share',copied:'Copied!',
   waiting:'Waiting for friends to join…',readyBtn:'I\'m ready',readyCount:'{r} of {n} ready',isReady:'ready',notReady:'not ready',
   startNow:'Start now ({k} players)',autoStart:'Auto start when all {m} are in and ready.',inProgress:'A race is running. You\'ll join the next one.',
   leave:'Leave',full:'This race is full ({m} players).',offline:'Could not connect. Check your internet and try again.',back:'Back',
@@ -1739,6 +1739,8 @@ function levelsScreen(){
   ov.innerHTML=`<div class="panel">${homeBtn(false,fromRes?'backres':null)}<h2>${t('levels')}</h2><div class="lvs" data-g="lvpick">${LV.map((r,i)=>{const n=i+1,op=n<=top;return `<button data-v="${n}" class="${n<=cleared()?'ok':n===top?'cur':''}" ${op?'':'disabled'} aria-label="${t('levelN',{n})}">${n===NLV?(op?'👑30':'🔒👑'):op?n:'🔒'}</button>`}).join('')}</div>
   <p class="small">${t('cpuAbout',{r:LV[top-1]})} · ${t('levelN',{n:top})}</p></div>`;
 }
+// QR code of the room link (Nov 28, Dustin): friends scan it with the phone camera to join. qr.js = qrcode-generator 1.4.4 (MIT, Kazuhiko Arase), bundled, works offline
+function qrSvg(text){try{if(typeof qrcode!=='function')return'';const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:4,scalable:true,alt:'QR code to join'})}catch(e){return''}}
 function roomLink(code){return location.origin+location.pathname+'?room='+code+(qs.get('local')==='1'?'&local=1':'')}
 function playerList(){
   const mem=net.members(),c=net.cap(),empty=Math.max(0,c-mem.length);
@@ -1766,7 +1768,7 @@ function lobby(){
   setup();
   const link=roomLink(n.code),full=n.members().length>=n.cap();
   ov.innerHTML=`<div class="panel">${homeBtn(true,invite?null:'lobbyback')}<p class="small" style="margin:0">${t('roomCode')}</p><p class="code">${esc(n.code)}</p>
-  ${full?'':`<p class="link" id="lnk">${esc(link)}</p><div class="row"><button class="sec" data-act="copylink">🔗 ${t('copy')}</button>${navigator.share?`<button class="sec" data-act="sharelink">${t('share')}</button>`:''}</div>`}
+  ${full?'':`<div class="qrbox">${qrSvg(link)}<p class="small" style="margin:4px 0 0">📷 ${t('scanJoin')}</p></div><p class="link" id="lnk">${esc(link)}</p><div class="row"><button class="sec" data-act="copylink">🔗 ${t('copy')}</button>${navigator.share?`<button class="sec" data-act="sharelink">${t('share')}</button>`:''}</div>`}
   ${playerList()}${readyArea()}
   ${endNote?`<p class="small">${esc(endNote)}</p>`:''}
   <div class="row"><button class="sec" data-act="homeask">${t('leave')}</button></div><p class="small" id="msg" aria-live="polite"></p></div>`;
